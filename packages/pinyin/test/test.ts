@@ -352,6 +352,12 @@ function makeTest(han: string, opt: any, style: string){
 
 describe("pinyin", function() {
 
+  it("区分地名莎车和植物莎草的读音", function() {
+    expect(pinyin("莎车", {segment: true})).toEqual([["shā"], ["chē"]]);
+    expect(pinyin("莎车县", {segment: "segmentit"})).toEqual([["shā"], ["chē"], ["xiàn"]]);
+    expect(pinyin("莎草", {segment: true})).toEqual([["suō"], ["cǎo"]]);
+  });
+
   for (let i = 0, l = cases.length; i < l; i++) {
     const han = cases[i][0];
     const opt: Record<string, string[][]> = cases[i][1];
