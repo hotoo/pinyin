@@ -44708,6 +44708,7 @@ module.exports = {
 "重拍": ["chóng", "pāi"],
 "重炮": ["zhòng", "pào"],
 "重庆": ["chóng", "qìng"],
+"重慶": ["chóng", "qìng"],
 "重氢": ["zhòng", "qīng"],
 "重任": ["zhòng", "rèn"],
 "重伤": ["zhòng", "shāng"],
