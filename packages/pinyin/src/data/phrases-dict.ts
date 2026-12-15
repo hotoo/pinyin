@@ -16790,6 +16790,7 @@ const phrases_dict: Record<string,string[][]> = {
 "重炮": [["zhòng"], ["pào"]],
 "重氢": [["zhòng"], ["qīng"]],
 "重庆": [["chóng"], ["qìng"]],
+"重慶": [["chóng"], ["qìng"]],
 "重任": [["zhòng"], ["rèn"]],
 "重伤": [["zhòng"], ["shāng"]],
 "重赏": [["zhòng"], ["shǎng"]],
