@@ -53,8 +53,10 @@ export function convertPinyinStyle(style?: IPinyinStyle): ENUM_PINYIN_STYLE {
 const pinyinModeMap: Map<string, ENUM_PINYIN_MODE> = new Map([
   [ "normal", ENUM_PINYIN_MODE.NORMAL ],
   [ "NORMAL", ENUM_PINYIN_MODE.NORMAL ],
+  [ String(ENUM_PINYIN_MODE.NORMAL), ENUM_PINYIN_MODE.NORMAL ],
   [ "surname", ENUM_PINYIN_MODE.SURNAME ],
   [ "SURNAME", ENUM_PINYIN_MODE.SURNAME ],
+  [ String(ENUM_PINYIN_MODE.SURNAME), ENUM_PINYIN_MODE.SURNAME ],
 ]);
 
 // 将用户输入的拼音形式参数转换成唯一指定的强类型。

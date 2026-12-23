@@ -290,6 +290,12 @@ const cases: any[] = [
 ];
 
 describe("姓名模式", function() {
+  it("模式常量与字符串选项一致", function() {
+    for (const text of ["华夫人", "万俟先生"]) {
+      expect(pinyin(text, { mode: pinyin.MODE_SURNAME })).toEqual(pinyin(text, { mode: "SURNAME" }));
+      expect(pinyin(text, { mode: pinyin.MODE_NORMAL })).toEqual(pinyin(text, { mode: "NORMAL" }));
+    }
+  });
   it("复姓", function() {
     expect(pinyin("南宫世家")).toEqual([["nán"], ["gōng"], ["shì"], ["jiā"]]);
     expect(pinyin("南宫世家", { mode: "SURNAME"})).toEqual([["nán"], ["gōng"], ["shì"], ["jiā"]]);
