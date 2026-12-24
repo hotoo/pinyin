@@ -65,9 +65,8 @@ export default class PinyinBase {
     const pys: string[][] = [];
     let nohans = "";
 
-    for(let i = 0, l = hans.length; i < l; i++) {
-      const words = hans[i];
-      const firstCharCode = words.charCodeAt(0);
+    for (const words of hans) {
+      const firstCharCode = words.codePointAt(0)!;
 
       if(DICT_ZI[firstCharCode]){
         // 处理前面的“非中文”部分。
@@ -95,17 +94,13 @@ export default class PinyinBase {
    * @return {Array} 返回拼音列表，多音字会有多个拼音项。
    */
   single_pinyin(han: string, options: IPinyinAllOptions): string[] {
-    if (typeof han !== "string") {
+    if (typeof han !== "string" || !han) {
       return [];
     }
-    if (han.length !== 1) {
-      return this.single_pinyin(han.charAt(0), options);
-    }
-
-    const hanCode = han.charCodeAt(0);
+    const hanCode = han.codePointAt(0)!;
 
     if (!DICT_ZI[hanCode]) {
-      return [han];
+      return [String.fromCodePoint(hanCode)];
     }
 
     const pys = DICT_ZI[hanCode].split(",");
@@ -141,9 +136,9 @@ export default class PinyinBase {
     let nohans = "";
     for (let i = 0, l = phrases.length; i < l; i++) {
       const words = phrases[i];
-      const firstCharCode = words.charCodeAt(0);
+      const firstCharCode = words.codePointAt(0);
 
-      if(DICT_ZI[firstCharCode]){
+      if(firstCharCode !== undefined && DICT_ZI[firstCharCode]){
         // ends of non-chinese words.
         if(nohans.length > 0){
           pys.push([nohans]);
@@ -194,8 +189,8 @@ export default class PinyinBase {
         }
       });
     } else {
-      for(let i = 0, l = phrases.length; i < l; i++) {
-        py.push(this.single_pinyin(phrases[i], options));
+      for (const word of phrases) {
+        py.push(this.single_pinyin(word, options));
       }
     }
     return py;
@@ -254,8 +249,7 @@ export default class PinyinBase {
   // 单姓处理
   single_surname(hans: string, options: IPinyinAllOptions) {
     let result: string[][] = [];
-    for (let i = 0, l = hans.length; i < l; i++) {
-      const word = hans.charAt(i);
+    for (const word of hans) {
       if (hasKey(SurnamePinyinData, word)) {
         const pys = SurnamePinyinData[word].map((item: string[]) => {
           return item.map((ch: string) => toFixed(ch, options.style));

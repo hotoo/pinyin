@@ -7,6 +7,20 @@ describe("pinyin() without param", function() {
   });
 });
 
+describe("supplementary characters", function() {
+  it("reads dictionary entries above U+FFFF and keeps adjacent non-Han text together", function() {
+    expect(pinyin("A🙂𠮷𨴹B")).toEqual([["A🙂"], ["jí"], ["xiāo"], ["B"]]);
+  });
+
+  it("looks up supplementary characters in segmented input", function() {
+    expect(pinyin("𨴹", {segment: "Intl.Segmenter"})).toEqual([["xiāo"]]);
+  });
+
+  it("keeps full characters in surname mode when no special reading is defined", function() {
+    expect(pinyin("李𠮷🙂", {mode: "SURNAME"})).toEqual([["lǐ"], ["jí"], ["🙂"]]);
+  });
+});
+
 const cases: any[] = [
 
   // 单音字
