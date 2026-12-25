@@ -25,8 +25,8 @@ if (!validSegmentList.includes(commander.segment)) {
   commander.args.splice(0, 0, commander.segment);
   commander.segment = true;
 }
-// output help and exit if no args found
-if (commander.args.length === 0) {
+// Show help when invoked interactively without text.
+if (commander.args.length === 0 && process.stdin.isTTY) {
   commander.help();
 }
 
@@ -41,8 +41,22 @@ var options = {
 };
 
 var separator = commander.separator === undefined ? ' ' : commander.separator;
-var words = commander.args.join(" ");
-var py = pinyin(words, options).join(separator);
-console.log(py);
+function convert(text) {
+  return pinyin(text, options).join(separator);
+}
+
+if (commander.args.length > 0) {
+  console.log(convert(commander.args.join(" ")));
+} else {
+  let text = "";
+  process.stdin.setEncoding("utf8");
+  process.stdin.on("data", (chunk) => {
+    text += chunk;
+  });
+  process.stdin.on("end", () => {
+    // Convert each line separately while preserving the input line endings.
+    process.stdout.write(text.replace(/[^\r\n]+/g, convert));
+  });
+}
 
 // vim:ft=javascript
