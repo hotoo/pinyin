@@ -1,4 +1,4 @@
-import { exec } from "child_process";
+import { exec, execFile } from "child_process";
 
 const testcases = [
   {
@@ -72,6 +72,24 @@ describe("cli: command line interface.", function() {
       });
     });
 
+  });
+
+  it("reads multiline standard input and applies the selected options", function(done) {
+    const child = execFile(process.execPath, ["bin/pinyin", "-s", "NORMAL", "-p", "_"], (err, stdout) => {
+      expect(err).toEqual(null);
+      expect(stdout).toEqual("zhong_guo\r\n\r\nzhong_wen");
+      done();
+    });
+    child.stdin!.end("中国\r\n\r\n中文", "utf8");
+  });
+
+  it("uses positional text when standard input is also supplied", function(done) {
+    const child = execFile(process.execPath, ["bin/pinyin", "中国"], (err, stdout) => {
+      expect(err).toEqual(null);
+      expect(stdout).toEqual("zhōng guó\n");
+      done();
+    });
+    child.stdin!.end("中文", "utf8");
   });
 
 });
