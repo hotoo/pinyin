@@ -358,6 +358,15 @@ function makeTest(han: string, opt: any, style: string){
 
 describe("pinyin", function() {
 
+  it("繁体词中的徵读 zhēng，单字仍保留两种读音", function() {
+    expect(pinyin("特徵", {segment: "segmentit"})).toEqual([["tè"], ["zhēng"]]);
+    expect(pinyin("表徵", {segment: "segmentit"})).toEqual([["biǎo"], ["zhēng"]]);
+    expect(pinyin("應徵", {segment: "segmentit"})).toEqual([["yìng"], ["zhēng"]]);
+    expect(pinyin("徵收", {segment: "segmentit"})).toEqual([["zhēng"], ["shōu"]]);
+    expect(pinyin("旁徵博引", {segment: "segmentit"})).toEqual([["páng"], ["zhēng"], ["bó"], ["yǐn"]]);
+    expect(pinyin("徵", {heteronym: true})).toEqual([["zhǐ", "zhēng"]]);
+  });
+
   it("简体和繁体的重庆在分词后读音相同", function() {
     expect(pinyin("重庆", {segment: true})).toEqual([["chóng"], ["qìng"]]);
     expect(pinyin("重慶", {segment: true})).toEqual([["chóng"], ["qìng"]]);
