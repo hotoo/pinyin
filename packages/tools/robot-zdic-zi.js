@@ -14,10 +14,10 @@ function getFolder(number){
 // 同音字合并存储。
 
 // @param {Number} hanCode 汉字编码。
-//        hanCode = encodeURIComponent(han)
-//        han = String.fromCharCode(hanCode)
+//        hanCode = han.codePointAt(0)
+//        han = String.fromCodePoint(hanCode)
 function getPinyin(hanCode){
-  var han = String.fromCharCode(hanCode);
+  var han = String.fromCodePoint(hanCode);
   var folder = getFolder(hanCode);
   var haxCode = hanCode.toString(16);
   var url = SERVER + "/z/" + folder + "/js/" + haxCode + ".htm";
