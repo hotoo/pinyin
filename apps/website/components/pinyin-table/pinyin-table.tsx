@@ -1,7 +1,7 @@
 /**
  * inline: true
  */
-import React, { useState, useEffect, useRef } from "react";
+import React, { useEffect } from "react";
 import { PinyinTableProvider, usePinyinTable } from "./context";
 import "./pinyin-table.css";
 
@@ -24,42 +24,17 @@ interface IPinyinTableProps {
 }
 
 function PinyinCell({ className, pinyin, children }: PinyinCellProps) {
-  const { playingPinyin, handlePlay } = usePinyinTable();
-  const CLS = `pinyin_audio ${className}`;
-  const [cls, setCls] = useState(CLS);
-  const py = pinyin || children;
-  const audioSrc = `/audio/${py}.mp3`;
-  const audio = useRef(null);
-  // audio.current.preload = "none";
+  const { playingPinyin, handlePlay, preload } = usePinyinTable();
+  const py = pinyin || (typeof children === "string" ? children : "");
+  const cls = `pinyin_audio ${className || ""}${playingPinyin === py ? " playing-audio" : ""}`;
 
   useEffect(() => {
-    if (playingPinyin === py) {
-      audio.current?.play();
-      setCls(`${CLS} playing-audio`);
-    } else {
-      audio.current?.pause();
-      audio.current.currentTime = 0; // 重置音频播放位置
-      setCls(CLS);
-    }
-  }, [playingPinyin]);
-
-  const onClickCell = () => {
-    handlePlay?.(py);
-  };
-  audio.current?.addEventListener("playing", function () {
-    setCls(`${CLS} playing-audio`);
-  });
-  audio.current?.addEventListener("ended", function () {
-    setCls(CLS);
-    handlePlay?.("");
-  });
+    preload(py);
+  }, [preload, py]);
 
   return (
-    <td className={cls} onClick={onClickCell}>
+    <td className={cls} onClick={() => handlePlay(py)}>
       {children}
-      <audio preload="none" ref={audio}>
-        <source src={audioSrc} type="audio/mp3" />
-      </audio>
     </td>
   );
 }
