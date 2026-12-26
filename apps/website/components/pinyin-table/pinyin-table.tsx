@@ -46,18 +46,21 @@ function PinyinCell({ className, pinyin, children }: PinyinCellProps) {
   const onClickCell = () => {
     handlePlay?.(py);
   };
-  audio.current?.addEventListener("playing", function () {
-    setCls(`${CLS} playing-audio`);
-  });
-  audio.current?.addEventListener("ended", function () {
+
+  const onEnded = () => {
     setCls(CLS);
     handlePlay?.("");
-  });
+  };
 
   return (
     <td className={cls} onClick={onClickCell}>
       {children}
-      <audio preload="none" ref={audio}>
+      <audio
+        preload="none"
+        ref={audio}
+        onPlaying={() => setCls(`${CLS} playing-audio`)}
+        onEnded={onEnded}
+      >
         <source src={audioSrc} type="audio/mp3" />
       </audio>
     </td>
