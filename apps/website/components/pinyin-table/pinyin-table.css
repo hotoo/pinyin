@@ -124,6 +124,9 @@ th {
 
 .loading-audio {
     box-shadow: inset 1px 1px 1px 0px rgba(0, 0, 0, 0.2);
+    outline: 1px dashed #765414;
+    outline-offset: -2px;
+    cursor: progress;
 }
 
 .playing-audio {

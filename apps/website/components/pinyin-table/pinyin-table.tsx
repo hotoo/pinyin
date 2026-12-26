@@ -1,7 +1,7 @@
 /**
  * inline: true
  */
-import React, { useEffect } from "react";
+import React from "react";
 import { PinyinTableProvider, usePinyinTable } from "./context";
 import "./pinyin-table.css";
 
@@ -24,13 +24,9 @@ interface IPinyinTableProps {
 }
 
 function PinyinCell({ className, pinyin, children }: PinyinCellProps) {
-  const { playingPinyin, handlePlay, preload } = usePinyinTable();
+  const { playingPinyin, loadingPinyin, handlePlay } = usePinyinTable();
   const py = pinyin || (typeof children === "string" ? children : "");
-  const cls = `pinyin_audio ${className || ""}${playingPinyin === py ? " playing-audio" : ""}`;
-
-  useEffect(() => {
-    preload(py);
-  }, [preload, py]);
+  const cls = `pinyin_audio ${className || ""}${loadingPinyin === py ? " loading-audio" : playingPinyin === py ? " playing-audio" : ""}`;
 
   return (
     <td className={cls} onClick={() => handlePlay(py)}>
