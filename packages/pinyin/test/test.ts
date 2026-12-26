@@ -363,6 +363,20 @@ describe("pinyin", function() {
     expect(pinyin("重慶", {segment: true})).toEqual([["chóng"], ["qìng"]]);
   });
 
+  it("分词后，检查、调查意义的查读 chá", function() {
+    const words = [
+      "备查", "查岗", "查核", "查缉", "查检", "查看", "查勤", "查帐", "查照", "彻查",
+      "抽查", "存查", "待查", "翻查", "访查", "复查", "核查", "缉查", "稽查", "勘查",
+      "考查", "普查", "审查", "搜查", "巡查", "询查", "严查", "验查", "侦查", "追查",
+    ];
+    for (const word of words) {
+      expect(pinyin(word, {segment: true})[word.indexOf("查")]).toEqual(["chá"]);
+    }
+    expect(pinyin("查看", {segment: true})).toEqual([["chá"], ["kàn"]]);
+    expect(pinyin("审查", {segment: true})).toEqual([["shěn"], ["chá"]]);
+    expect(pinyin("查某", {mode: "SURNAME"})).toEqual([["zhā"], ["mǒu"]]);
+  });
+
   it("区分地名莎车和植物莎草的读音", function() {
     expect(pinyin("莎车", {segment: true})).toEqual([["shā"], ["chē"]]);
     expect(pinyin("莎车县", {segment: "segmentit"})).toEqual([["shā"], ["chē"], ["xiàn"]]);
