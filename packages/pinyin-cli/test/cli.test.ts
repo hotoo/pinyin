@@ -1,4 +1,5 @@
 import { exec } from "child_process";
+import * as cli from "../bin/cli";
 
 const testcases = [
   {
@@ -61,6 +62,18 @@ const testcases = [
 ];
 
 describe("cli: command line interface.", function() {
+
+  testcases.forEach(function(testcase) {
+    it("covers $ " + testcase.command, function() {
+      const args = (testcase.command.match(/(?:[^\s"']+|"[^"]*"|'[^']*')+/g) || [])
+        .slice(1)
+        .map(function(arg) {
+          return arg.replace(/^(['"])(.*)\1$/, "$2");
+        });
+      const argv = ["node", "bin/pinyin"].concat(args);
+      expect(cli.run(argv, function(result) { void result; })).toEqual(testcase.stdout);
+    });
+  });
 
   testcases.forEach(function(testcase) {
 
