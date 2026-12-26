@@ -176,6 +176,9 @@ options 是可选的，可以设定拼音风格，或打开多音字选项。
 - 如果 `segemnt = true`，默认使用 Intl.Segmenter 分词。
 - 可以指定 "Intl.Segmenter"、"nodejieba"、"segmentit"、"@node-rs/jieba" 进行分词。
 
+使用 `"@node-rs/jieba"` 时，词典会在首次分词时加载，成功后复用。
+若加载失败，本次调用保留未分词的文本，后续调用会重试加载词典。
+
 ### `<Boolean> options.heteronym`
 
 是否启用多音字模式，默认关闭。

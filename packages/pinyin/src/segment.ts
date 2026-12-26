@@ -19,8 +19,8 @@ export function segment(hans: string, segment?: IPinyinSegment): string[] {
         return [hans];
       }
       if (!nodeRsJiebaLoaded) {
-        nodeRsJiebaLoaded = true;
         load();
+        nodeRsJiebaLoaded = true;
       }
       return cut(hans, false);
       // return tag(hans);
