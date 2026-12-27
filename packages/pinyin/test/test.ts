@@ -76,12 +76,14 @@ const cases: any[] = [
     STYLE_PASSPORT:     [["LUE"]],
     STYLE_TONE:         [["lüè"]],
     STYLE_TONE2:        [["lve4"]],
+    STYLE_TO3NE:        [["lve4"]],
   } ],
   ["虐", {
     STYLE_NORMAL:       [["nve"]],
     STYLE_PASSPORT:     [["NUE"]],
     STYLE_TONE:         [["nüè"]],
     STYLE_TONE2:        [["nve4"]],
+    STYLE_TO3NE:        [["nve4"]],
   } ],
 
   // 单音词
