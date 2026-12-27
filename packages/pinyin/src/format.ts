@@ -58,6 +58,10 @@ export function toFixed(pinyin: string, style: ENUM_PINYIN_STYLE): string {
 
   case ENUM_PINYIN_STYLE.TO3NE:
     return pinyin.replace(RE_PHONETIC_SYMBOL, function($0: string, $1_phonetic: string) {
+      // 在 lüè、nüè 等音节中，声调标在 e 上，ü 不再额外标 0。
+      if ($1_phonetic === "ü" && /ü[ēéěè]/.test(pinyin)) {
+        return "v";
+      }
       return PHONETIC_SYMBOL[$1_phonetic];
     });
 
