@@ -136,7 +136,10 @@ export default class PinyinBase {
    * 将文本分词，并转换成拼音。
    */
   segment_pinyin(hans: string, options: IPinyinAllOptions): string[][] {
-    const phrases = this.segment(hans, options.segment);
+    // Intl.Segmenter 可能拆开词典中已有的完整词组，例如“重启”。
+    const phrases = options.segment === "Intl.Segmenter" && hasKey(DICT_PHRASES, hans)
+      ? [hans]
+      : this.segment(hans, options.segment);
     let pys: string[][] = [];
     let nohans = "";
     for (let i = 0, l = phrases.length; i < l; i++) {

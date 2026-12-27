@@ -358,6 +358,14 @@ function makeTest(han: string, opt: any, style: string){
 
 describe("pinyin", function() {
 
+  it("分词时将重启作为词组注音", function() {
+    expect(pinyin("重启", {segment: true})).toEqual([["chóng"], ["qǐ"]]);
+    expect(pinyin("重啟", {segment: true})).toEqual([["chóng"], ["qǐ"]]);
+    expect(pinyin("重启", {segment: true, group: true})).toEqual([["chóngqǐ"]]);
+    expect(pinyin("重启")).toEqual([["zhòng"], ["qǐ"]]);
+    expect(pinyin("重量", {segment: true})).toEqual([["zhòng"], ["liàng"]]);
+  });
+
   it("简体和繁体的重庆在分词后读音相同", function() {
     expect(pinyin("重庆", {segment: true})).toEqual([["chóng"], ["qìng"]]);
     expect(pinyin("重慶", {segment: true})).toEqual([["chóng"], ["qìng"]]);
