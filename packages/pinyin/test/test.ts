@@ -369,6 +369,15 @@ describe("pinyin", function() {
     expect(pinyin("莎草", {segment: true})).toEqual([["suō"], ["cǎo"]]);
   });
 
+  it("撰著的著读 zhù", function() {
+    expect(pinyin("撰著", {segment: true})).toEqual([["zhuàn"], ["zhù"]]);
+  });
+
+  it("丢魂丧胆的拼音按指定格式显示声调", function() {
+    expect(pinyin("丢魂丧胆", {segment: "segmentit"})).toEqual([["diū"], ["hún"], ["sàng"], ["dǎn"]]);
+    expect(pinyin("丢魂丧胆", {segment: "segmentit", style: "NORMAL"})).toEqual([["diu"], ["hun"], ["sang"], ["dan"]]);
+  });
+
   for (let i = 0, l = cases.length; i < l; i++) {
     const han = cases[i][0];
     const opt: Record<string, string[][]> = cases[i][1];
