@@ -237,8 +237,8 @@ export default class PinyinBase {
         });
         result = result.concat(pys);
 
-        i = i + 2;
-        prefixIndex = i;
+        prefixIndex = i + 2;
+        i++; // 跳过复姓的第二个字，循环自增后从下一个字继续。
       }
     }
     // 处理复姓后面剩余的部分。
