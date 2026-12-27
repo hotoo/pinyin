@@ -303,6 +303,10 @@ describe("姓名模式", function() {
     expect(pinyin("查某说：您是万俟先生？", { mode: "NORMAL"})).toEqual([["chá"], ["mǒu"], ["shuō"], ["："], ["nín"], ["shì"], ["wàn"], ["sì"], ["xiān"], ["shēng"], ["？"]]);
     expect(pinyin("查某说：您是万俟先生？", { mode: "SURNAME"})).toEqual([["zhā"], ["mǒu"], ["shuō"], ["："], ["nín"], ["shì"], ["mò"], ["qí"], ["xiān"], ["shēng"], ["？"]]);
   });
+  it("连续的复姓", function() {
+    expect(pinyin("欧阳万俟", { mode: "SURNAME" })).toEqual([["ōu"], ["yáng"], ["mò"], ["qí"]]);
+    expect(pinyin("查司马单于华", { mode: "SURNAME", style: "normal" })).toEqual([["zha"], ["si"], ["ma"], ["chan"], ["yu"], ["hua"]]);
+  });
   it("单姓", function() {
     expect(pinyin("华夫人", { mode: "NORMAL"})).toEqual([["huá"], ["fū"], ["rén"]]);
     expect(pinyin("华夫人", { mode: "SURNAME"})).toEqual([["huà"], ["fū"], ["rén"]]);
