@@ -8,12 +8,20 @@ on:
     paths:
       - 'packages/pinyin/**'
       - 'packages/pinyin-cli/**'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+      - 'turbo.json'
       - '.github/workflows/node.js.yml'
     branches: [ master ]
   pull_request:
     paths:
       - 'packages/pinyin/**'
       - 'packages/pinyin-cli/**'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+      - 'turbo.json'
       - '.github/workflows/node.js.yml'
     branches: [ master ]
 
@@ -38,14 +46,33 @@ jobs:
     - name: Install dependencies
       run: pnpm install
     - name: Lint
-      run: pnpm lint
+      run: pnpm lint --filter=pinyin --filter=pinyin-cli
     - name: Build project
-      run: pnpm build
+      run: pnpm build --filter=pinyin --filter=pinyin-cli
     - name: Test project
-      run: pnpm test
+      run: pnpm test --force --filter=pinyin --filter=pinyin-cli
 
-    - name: Coveralls
-      uses: coverallsapp/github-action@master
+    - name: Coveralls core coverage
+      if: matrix.node-version == '22.x'
+      uses: coverallsapp/github-action@v2
       with:
         github-token: ${{ secrets.GITHUB_TOKEN }}
-        path-to-lcov: packages/pinyin/coverage/lcov.info
+        file: packages/pinyin/coverage/lcov.info
+        base-path: packages/pinyin
+        flag-name: pinyin
+        parallel: true
+    - name: Coveralls CLI coverage
+      if: matrix.node-version == '22.x'
+      uses: coverallsapp/github-action@v2
+      with:
+        github-token: ${{ secrets.GITHUB_TOKEN }}
+        file: packages/pinyin-cli/coverage/lcov.info
+        base-path: packages/pinyin-cli
+        flag-name: pinyin-cli
+        parallel: true
+    - name: Finish Coveralls coverage
+      if: matrix.node-version == '22.x'
+      uses: coverallsapp/github-action@v2
+      with:
+        github-token: ${{ secrets.GITHUB_TOKEN }}
+        parallel-finished: true
