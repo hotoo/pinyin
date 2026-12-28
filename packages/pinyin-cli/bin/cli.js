@@ -1,5 +1,29 @@
+const { pipeline } = require("stream");
 const commander = require('commander');
 const pinyin = require('pinyin').default;
+
+function convertInput(convert) {
+  process.stdin.setEncoding("utf8");
+  pipeline(process.stdin, async function* (source) {
+    let pending = "";
+    for await (const chunk of source) {
+      pending += chunk;
+      const end = Math.max(pending.lastIndexOf("\r"), pending.lastIndexOf("\n")) + 1;
+      if (end > 0) {
+        yield pending.slice(0, end).replace(/[^\r\n]+/g, convert);
+        pending = pending.slice(end);
+      }
+    }
+    if (pending) {
+      yield convert(pending);
+    }
+  }, process.stdout, (error) => {
+    if (error) {
+      console.error(error.message);
+      process.exitCode = 1;
+    }
+  });
+}
 
 function run(argv = process.argv, output = console.log) {
   const program = new commander.Command();
@@ -27,7 +51,7 @@ function run(argv = process.argv, output = console.log) {
     program.segment = true;
   }
 
-  if (program.args.length === 0) {
+  if (program.args.length === 0 && process.stdin.isTTY) {
     program.help();
   }
 
@@ -41,8 +65,13 @@ function run(argv = process.argv, output = console.log) {
   };
 
   const separator = program.separator === undefined ? ' ' : program.separator;
-  const words = program.args.join(" ");
-  const result = pinyin(words, options).join(separator);
+  const convert = (text) => pinyin(text, options).join(separator);
+  if (program.args.length === 0) {
+    convertInput(convert);
+    return;
+  }
+
+  const result = convert(program.args.join(" "));
   output(result);
   return result;
 }
