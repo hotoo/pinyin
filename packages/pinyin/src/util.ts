@@ -171,7 +171,16 @@ export function compact(arr: string[][]) {
   }
   let result = compact2array(arr[0], arr[1]);
   for (let i = 2, l = arr.length; i < l; ++i) {
-    result = compact2array(result, arr[i]);
+    const readings = arr[i];
+    // 每行都是 compact2array 新建的。没有分支时直接追加，避免反复复制整个前缀。
+    if (Array.isArray(readings) && readings.length <= 1) {
+      const reading = readings.length ? readings[0] : "";
+      for (const row of result) {
+        row.push(reading);
+      }
+    } else {
+      result = compact2array(result, readings);
+    }
   }
   return result;
 }

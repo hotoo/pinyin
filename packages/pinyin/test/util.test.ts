@@ -151,6 +151,17 @@ describe("test/util.test.js", function() {
       expect(compact([["a", "b"], ["1", "2"], ["A", "B"]])).toEqual([["a", "1", "A"], ["a", "1", "B"], ["a", "2", "A"], ["a", "2", "B"], ["b", "1", "A"], ["b", "1", "B"], ["b", "2", "A"], ["b", "2", "B"]]);
     });
 
+    it("keeps independent readings across shared suffixes and later branches", function() {
+      const input = [["a", "b"], ["c"], ["d"], [], ["e", "f"], ["g"]];
+      expect(compact(input)).toEqual([
+        ["a", "c", "d", "", "e", "g"],
+        ["a", "c", "d", "", "f", "g"],
+        ["b", "c", "d", "", "e", "g"],
+        ["b", "c", "d", "", "f", "g"],
+      ]);
+      expect(input).toEqual([["a", "b"], ["c"], ["d"], [], ["e", "f"], ["g"]]);
+    });
+
     it("compact([[ni],[],[hao, hai]])", function() {
       expect(compact([["ni"], [], ["hao", "hai"]])).toEqual([["ni", "", "hao"], ["ni", "", "hai"]]);
     });
