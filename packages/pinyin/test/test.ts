@@ -369,6 +369,15 @@ describe("pinyin", function() {
     expect(pinyin("莎草", {segment: true})).toEqual([["suō"], ["cǎo"]]);
   });
 
+  it("分词结果中的中英文、数字混合词", function() {
+    expect(pinyin("截止2024年12月25日", {segment: "segmentit"}))
+      .toEqual([["jié"], ["zhǐ"], ["2024"], ["nián"], ["12"], ["yuè"], ["25"], ["rì"]]);
+    expect(pinyin("他穿 T恤", {segment: "@node-rs/jieba"})).toEqual([["tā"], ["chuān"], [" T"], ["xù"]]);
+    expect(pinyin("他穿 T恤", {segment: "@node-rs/jieba", group: true})).toEqual([["tā"], ["chuān"], [" "], ["Txù"]]);
+    expect(pinyin("实行AA制(平摊)", {segment: "@node-rs/jieba"}))
+      .toEqual([["shí"], ["xíng"], ["AA"], ["zhì"], ["("], ["píng"], ["tān"], [")"]]);
+  });
+
   for (let i = 0, l = cases.length; i < l; i++) {
     const han = cases[i][0];
     const opt: Record<string, string[][]> = cases[i][1];
