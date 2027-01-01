@@ -141,18 +141,23 @@ export default class PinyinBase {
     let nohans = "";
     for (let i = 0, l = phrases.length; i < l; i++) {
       const words = phrases[i];
-      const firstCharCode = words.charCodeAt(0);
 
-      if(DICT_ZI[firstCharCode]){
-        // ends of non-chinese words.
-        if(nohans.length > 0){
-          pys.push([nohans]);
-          nohans = ""; // reset non-chinese words.
-        }
-
+      // 分词结果可能以“非中文”开头，例如“T恤”、“2024年”，不能只判断首字。
+      if(words.split("").some((word) => DICT_ZI[word.charCodeAt(0)])){
         const newPys = words.length === 1
           ? this.normal_pinyin(words, options)
           : this.phrases_pinyin(words, options);
+
+        // ends of non-chinese words.
+        if(nohans.length > 0){
+          if (!options.group && !DICT_ZI[words.charCodeAt(0)]) {
+            // 与词语开头的“非中文”部分合并。
+            newPys[0] = [nohans + newPys[0][0]];
+          } else {
+            pys.push([nohans]);
+          }
+          nohans = ""; // reset non-chinese words.
+        }
 
         if (options.group) {
           pys.push(this.groupPhrases(newPys));
@@ -194,9 +199,7 @@ export default class PinyinBase {
         }
       });
     } else {
-      for(let i = 0, l = phrases.length; i < l; i++) {
-        py.push(this.single_pinyin(phrases[i], options));
-      }
+      return this.normal_pinyin(phrases, options);
     }
     return py;
   }
